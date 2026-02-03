@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Minion Valentine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      text-align: center;
+      font-family: sans-serif;
+      background: #fdfd96;
+      padding: 50px;
+      position: relative;
+      overflow-x: hidden;
+      overflow-y: hidden;
+    }
+    h1 {
+      color: #ff4d4d;
+    }
+    .btn {
+      font-size: 20px;
+      padding: 15px 30px;
+      background: #ffcc00;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      margin: 10px;
+      position: relative;
+    }
+    #noButton {
+      background: #ff6666;
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+    }
+    .warning-label {
+      position: absolute;
+      background: #ff9999;
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 14px;
+      white-space: nowrap;
+      font-weight: bold;
+    }
+    .muah {
+      position: absolute;
+      font-size: 20px;
+      color: red;
+      font-weight: bold;
+      animation: float 2s infinite ease-in-out;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    .heart {
+      position: absolute;
+      color: red;
+      font-size: 20px;
+      pointer-events: none;
+      user-select: none;
+      animation: fall 3s linear forwards;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0) scale(1); opacity:1; }
+      100% { transform: translateY(600px) scale(1.5); opacity:0; }
+    }
+    img {
+      width: 200px;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Will you be my Valentine babe?</h1>
+
+  <img src="https://media.tenor.com/cMHBIAMwKDIAAAAM/minon.giff" alt="Minion GIF">
+
+  <br><br>
+  <button id="yesButton" class="btn">Yes!</button>
+
+  <div style="display:inline-block; position:relative;">
+    <button id="noButton" class="btn">No!</button>
+
+    <!-- Warning phrases around No button -->
+    <div class="warning-label" style="top: -25px; left: -70px;">DONT HATE ME BABE</div>
+    <div class="warning-label" style="top: -40px; left: 50px;">DONT PRESS NO</div>
+    <div class="warning-label" style="top: -10px; left: 120px;">O TE CHINGO</div>
+    <div class="warning-label" style="top: 30px; left: -60px;">DONT HATE ME BABE</div>
+    <div class="warning-label" style="top: 40px; left: 80px;">O TE CHINGO</div>
+  </div>
+
+  <script>
+    let clickCount = 0;
+    const yesButton = document.getElementById('yesButton');
+    const noButton = document.getElementById('noButton');
+
+    const scales = [1.2, 1.6, 2.2, 3, 4];
+
+    yesButton.addEventListener('click', () => {
+      if (clickCount < 5) {
+        yesButton.style.transform = `scale(${scales[clickCount]})`;
+        yesButton.style.fontSize = `${20 * scales[clickCount]}px`;
+        yesButton.style.padding = `${15 * scales[clickCount]}px ${30 * scales[clickCount]}px`;
+        clickCount++;
+      }
+      if (clickCount >= 5) {
+        // Replace content first
+        document.body.innerHTML = `
+          <h1>YAYYY I LOVE YOU BABEEE!! ❤️❤️❤️</h1>
+          <img src="https://media.tenor.com/cMHBIAMwKDIAAAAM/minon.giff" alt="Minion GIF" style="width:300px; margin-top:20px;">
+        `;
+
+        // Add MUAH MUAHH
+        const muahLeft = [50,120,200,280];
+        const muahRight = [50,120,200,280];
+        muahLeft.forEach((top) => {
+          const div = document.createElement('div');
+          div.className = 'muah';
+          div.style.left = '10px';
+          div.style.top = top + 'px';
+          div.innerText = 'MUAH MUAHH';
+          document.body.appendChild(div);
+        });
+        muahRight.forEach((top) => {
+          const div = document.createElement('div');
+          div.className = 'muah';
+          div.style.right = '10px';
+          div.style.top = top + 'px';
+          div.innerText = 'MUAH MUAHH';
+          document.body.appendChild(div);
+        });
+
+        // Now trigger confetti hearts
+        for (let i = 0; i < 30; i++) {
+          const heart = document.createElement('div');
+          heart.className = 'heart';
+          heart.innerText = '❤️';
+          heart.style.left = Math.random() * window.innerWidth + 'px';
+          heart.style.animationDuration = (2 + Math.random()*2) + 's';
+          heart.style.fontSize = (20 + Math.random()*20) + 'px';
+          document.body.appendChild(heart);
+
+          setTimeout(() => {
+            heart.remove();
+          }, 4000);
+        }
+      }
+    });
+
+    noButton.addEventListener('click', () => {
+      document.body.innerHTML = `
+        <h1>YOU HATE ME 😒</h1>
+        <p style="font-size: 100px;">😒</p>
+      `;
+    });
+  </script>
+</body>
+</html>
